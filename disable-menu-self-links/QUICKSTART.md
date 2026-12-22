@@ -34,7 +34,7 @@ That's it! 🎉
 ### When Checkbox is Checked
 ```html
 <!-- On the Home page, Home is not clickable -->
-<a href="#dmsl-home" id="dmsl-home" class="nav-link">Home</a>
+<a href="#dmsl-home" id="dmsl-home" data-dmsl-self-link="1" class="nav-link">Home</a>
 ```
 
 **Note:** The link still works normally on *other* pages - it only becomes non-clickable on its own page.
@@ -56,7 +56,7 @@ You want to clearly show which page is active by making it non-clickable.
 
 **Solution:** Check for all pages, then add CSS:
 ```css
-.current-menu-item a[href^="#"] {
+.current-menu-item a[data-dmsl-self-link] {
     color: #999;
     cursor: default;
     opacity: 0.8;
@@ -82,7 +82,7 @@ You want to clearly show which page is active by making it non-clickable.
 ❌ **Want different cursor?**
 → The plugin sets cursor:default, but you can override with custom CSS:
 ```css
-.current-menu-item a[href^="#"] {
+.current-menu-item a[data-dmsl-self-link] {
     cursor: not-allowed;
     /* or any other cursor style */
 }

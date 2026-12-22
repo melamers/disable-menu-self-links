@@ -424,6 +424,10 @@ class Disable_Menu_Self_Links {
 			// walker to emit a 'menu-item-has-children' class.
 			$data_attr = ! empty( $item->dmsl_has_children ) ? ' data-dmsl-has-children="1"' : '';
 
+			// Mark the link as changed by this plugin, so the CSS and JavaScript
+			// leave real in-page links in the same menu alone.
+			$data_attr .= ' data-dmsl-self-link="1"';
+
 			// Replace href with self-referencing anchor
 			if ( $existing_id ) {
 				// ID already exists, just replace href

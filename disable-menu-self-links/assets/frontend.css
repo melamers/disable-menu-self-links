@@ -15,8 +15,8 @@
  */
 
 /* Disable pointer events on self-referencing links (not on parent items, so hover-triggered submenus still open). data-dmsl-has-children is set by the plugin's own PHP, not the theme, so this does not depend on the theme's walker emitting menu-item-has-children. */
-.current-menu-item a[href^="#"]:not([data-dmsl-has-children]),
-.current_page_item a[href^="#"]:not([data-dmsl-has-children]) {
+.current-menu-item a[data-dmsl-self-link]:not([data-dmsl-has-children]),
+.current_page_item a[data-dmsl-self-link]:not([data-dmsl-has-children]) {
 	pointer-events: none;
 	cursor: default;
 }

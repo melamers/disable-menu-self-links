@@ -75,7 +75,7 @@ When on the Home page, the menu HTML looks like:
 When on the Home page with "Disable Link to Self" checked, the menu HTML becomes:
 ```html
 <li class="menu-item current-menu-item">
-    <a href="#dmsl-home" id="dmsl-home" class="nav-link">Home</a>
+    <a href="#dmsl-home" id="dmsl-home" data-dmsl-self-link="1" class="nav-link">Home</a>
 </li>
 ```
 
@@ -136,7 +136,7 @@ You can style non-clickable current page items differently. Since 1.2.5 the plug
 }
 
 /* Current page (non-clickable link) */
-.current-menu-item a[href^="#"] {
+.current-menu-item a[data-dmsl-self-link] {
     color: gray;
     cursor: default;
     opacity: 0.8;
