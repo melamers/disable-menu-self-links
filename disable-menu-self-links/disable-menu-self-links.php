@@ -280,6 +280,13 @@ class Disable_Menu_Self_Links {
 	 * @param int $menu_item_db_id Menu item ID.
 	 */
 	public function save_menu_item_custom_fields( $menu_id, $menu_item_db_id ) {
+		// This hook also fires for the Customizer, the REST API and WP-CLI, which
+		// never send the checkbox. Only the Menus screen form may change the setting.
+		$nonce = isset( $_POST['update-nav-menu-nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['update-nav-menu-nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'update-nav_menu' ) || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+
 		// Reversed logic: checkbox checked = disable link (store 0)
 		if ( isset( $_POST['dmsl_enable_self_link'][ $menu_item_db_id ] ) ) {
 			update_post_meta( $menu_item_db_id, '_dmsl_enable_self_link', '0' );
