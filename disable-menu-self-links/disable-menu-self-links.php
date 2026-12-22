@@ -394,9 +394,16 @@ class Disable_Menu_Self_Links {
 
 		// Check if we should modify the link
 		if ( isset( $item->dmsl_remove_link ) && true === $item->dmsl_remove_link ) {
-			// Check if the <a> tag already has an id attribute
+			// Work on the opening <a> tag only: an icon inside the link can have
+			// an id of its own.
+			if ( ! preg_match( '/<a\s[^>]*>/i', $item_output, $tag_match, PREG_OFFSET_CAPTURE ) ) {
+				return $item_output;
+			}
+			list( $link_tag, $link_offset ) = $tag_match[0];
+
+			// Check if the <a> tag already has an id attribute (data-id is no id)
 			$existing_id = null;
-			if ( preg_match( '/id=["\']([^"\']+)["\']/', $item_output, $id_match ) ) {
+			if ( preg_match( '/\sid=["\']([^"\']+)["\']/i', $link_tag, $id_match ) ) {
 				$existing_id = $id_match[1];
 			}
 			
@@ -428,23 +435,21 @@ class Disable_Menu_Self_Links {
 			// leave real in-page links in the same menu alone.
 			$data_attr .= ' data-dmsl-self-link="1"';
 
-			// Replace href with self-referencing anchor
-			if ( $existing_id ) {
-				// ID already exists, just replace href
-				$modified_output = preg_replace(
-					'/(<a\s[^>]*)href=["\']([^"\']*)["\']([^>]*>)/i',
-					'$1href="#' . esc_attr( $anchor_id ) . '"' . $data_attr . '$3',
-					$item_output
-				);
-			} else {
-				// No ID exists, add both href and id
-				$modified_output = preg_replace(
-					'/(<a\s[^>]*)href=["\']([^"\']*)["\']([^>]*>)/i',
-					'$1href="#' . esc_attr( $anchor_id ) . '" id="' . esc_attr( $anchor_id ) . '"' . $data_attr . '$3',
-					$item_output
-				);
-			}
-			
+			// Replace href with self-referencing anchor, and add the id when the
+			// link has none
+			$id_attr      = $existing_id ? '' : ' id="' . esc_attr( $anchor_id ) . '"';
+			$new_attrs    = 'href="#' . esc_attr( $anchor_id ) . '"' . $id_attr . $data_attr;
+			$modified_tag = preg_replace_callback(
+				'/(?<=\s)href=["\'][^"\']*["\']/i',
+				function () use ( $new_attrs ) {
+					return $new_attrs;
+				},
+				$link_tag,
+				1
+			);
+
+			$modified_output = substr_replace( $item_output, $modified_tag, $link_offset, strlen( $link_tag ) );
+
 			$this->debug_log( 'Final output', array(
 				'original' => $item_output,
 				'modified' => $modified_output,
