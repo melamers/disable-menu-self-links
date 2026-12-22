@@ -1,0 +1,2 @@
+# Development files stay out of the release zip (git archive)
+disable-menu-self-links/tests export-ignore
