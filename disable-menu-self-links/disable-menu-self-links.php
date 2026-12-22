@@ -313,8 +313,9 @@ class Disable_Menu_Self_Links {
 			// hover-triggered submenus working even when its own link is disabled.
 			$item->dmsl_has_children = isset( $has_children_map[ $item->ID ] );
 
-			// Check if self link should be disabled
-			if ( '0' === $item->enable_self_link || 0 === $item->enable_self_link ) {
+			// Check if self link should be disabled. Items added by other code
+			// can lack the property; those keep their normal link.
+			if ( isset( $item->enable_self_link ) && '0' === (string) $item->enable_self_link ) {
 				// Check if this is the current page
 				if ( $this->is_current_page( $item ) ) {
 					// Mark this item for link removal
@@ -387,7 +388,7 @@ class Disable_Menu_Self_Links {
 			'title'            => $item->title,
 			'id'               => $item->ID,
 			'url'              => $item->url,
-			'enable_self_link' => $item->enable_self_link,
+			'enable_self_link' => isset( $item->enable_self_link ) ? $item->enable_self_link : 'not set',
 			'should_remove'    => isset( $item->dmsl_remove_link ) ? $item->dmsl_remove_link : 'not set',
 			'classes'          => $item->classes,
 		) );
@@ -522,7 +523,7 @@ class Disable_Menu_Self_Links {
 		$url = $item->url;
 		
 		// Remove domain and protocol
-		$path = wp_parse_url( $url, PHP_URL_PATH );
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
 		
 		// Get last segment
 		$segments = array_filter( explode( '/', $path ) );
