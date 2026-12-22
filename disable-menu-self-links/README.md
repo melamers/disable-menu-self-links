@@ -222,6 +222,16 @@ Translations appear once the site language matches the locale (Settings > Genera
 
 ## Changelog
 
+### Version 1.2.6
+- Editing a menu item through the Customizer, the REST API or WP-CLI no longer switches a disabled self-link back on
+- Real in-page links (such as `#contact`) in a submenu under the current page stay clickable; the plugin marks the links it changes with `data-dmsl-self-link`. If your own CSS uses `a[href^="#"]` to style the current page's link, use `a[data-dmsl-self-link]` instead
+- The anchor ID comes from the link itself, no longer from an icon or a `data-id` attribute
+- The script no longer writes to the browser console or blocks the space bar
+- No more PHP notices for a home link without a trailing slash or for menu items added by other code
+- Requires WordPress 5.4, the first version that can show the checkbox
+- Added `Update URI: false`, so WordPress.org cannot offer another plugin with the same name as an update
+- The release zip no longer contains the tests
+
 ### Version 1.2.5
 - The current page's menu link no longer gets `opacity: 0.85` from the plugin, so it keeps the theme's link colour and contrast; dimming is now opt-in through your own CSS (see CSS Styling Example)
 
