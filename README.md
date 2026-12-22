@@ -145,7 +145,7 @@ You can style non-clickable current page items differently. Since 1.2.5 the plug
 
 ## Compatibility
 
-- **WordPress**: 5.0 or higher
+- **WordPress**: 5.4 or higher
 - **PHP**: 7.4 or higher
 - **Themes**: Compatible with all themes using `wp_nav_menu()`
 - **Plugins**: No known conflicts

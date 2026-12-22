@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/melamers/disable-menu-self-links
  * Description:       Optionally disable self-referencing links in WordPress menus using self-anchors with multiple fallback protections.
  * Version:           1.2.5
- * Requires at least: 5.0
+ * Requires at least: 5.4
  * Requires PHP:      7.4
  * Author:            Marcel Lamers
  * Author URI:        https://www.kikkergroep.nl

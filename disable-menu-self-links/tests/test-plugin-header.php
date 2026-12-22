@@ -17,6 +17,8 @@ function dmsl_test_header( $source, $name ) {
 $assertions = array(
 	// Without it, WordPress.org can offer an unrelated plugin with this slug as an update.
 	'Update URI is false' => 'false' === dmsl_test_header( $source, 'Update URI' ),
+	// wp_nav_menu_item_custom_fields, which prints the checkbox, exists since 5.4.0.
+	'Requires at least covers the checkbox hook' => version_compare( dmsl_test_header( $source, 'Requires at least' ), '5.4', '>=' ),
 );
 
 $failures = 0;
